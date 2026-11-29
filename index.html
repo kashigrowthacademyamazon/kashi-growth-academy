@@ -1254,8 +1254,15 @@ function openLesson(id){
   const div=document.createElement("div");
   div.className="question";
   let html="<b>"+(index+1)+". "+question[0]+"</b>";
-  question[1].forEach((choice,choiceIndex)=>{
-   html+="<label><input style='width:auto' type='radio' name='q"+index+"' value='"+choiceIndex+"'> "+choice+"</label>";
+  // Har quiz attempt mein answer choices ka display order shuffle karein.
+  // Radio value original option index hi rahega, is liye correct-answer key sahi rahegi.
+  const shuffledChoices=question[1].map((choice,originalIndex)=>({choice,originalIndex}));
+  for(let i=shuffledChoices.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [shuffledChoices[i],shuffledChoices[j]]=[shuffledChoices[j],shuffledChoices[i]];
+  }
+  shuffledChoices.forEach(({choice,originalIndex})=>{
+   html+="<label><input style='width:auto' type='radio' name='q"+index+"' value='"+originalIndex+"'> "+choice+"</label>";
   });
   div.innerHTML=html;
   form.appendChild(div);
