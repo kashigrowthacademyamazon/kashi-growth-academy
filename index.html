@@ -188,6 +188,16 @@ header,main,.welcome-overlay{position:relative;z-index:1}
  #lessonArea>p.small{font-size:15px;line-height:1.6}
  #lessonArea>button{font-size:17px;padding:14px 18px}
 }
+
+/* Multi-marketplace academy visual refresh */
+.marketplace-hub,.course-library{border:1px solid #6d5a2d;background:linear-gradient(145deg,rgba(18,29,31,.97),rgba(20,18,13,.97));box-shadow:0 16px 42px rgba(0,0,0,.28)}
+.hub-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#e3bd59}
+.marketplace-hub h2,.course-library h2{font-size:clamp(22px,4vw,30px);margin:8px 0;color:#f5d477}
+.marketplace-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.marketplace-link{display:flex;flex-direction:column;gap:8px;min-height:94px;padding:16px;border:1px solid #3e514b;border-radius:12px;background:linear-gradient(140deg,#172321,#171a19);text-decoration:none;color:#f5f2e8;transition:transform .18s,border-color .18s}
+.marketplace-link:hover{transform:translateY(-2px);border-color:#d6aa32}.marketplace-link b{font-size:15px;color:#f3d477}.marketplace-link span{font-size:12px;line-height:1.45;color:#b9c8bf}.marketplace-link.featured{border-color:#9a762c;background:linear-gradient(140deg,#332812,#172321)}
+.practice-panel{border-color:#8b6b2a;background:linear-gradient(145deg,rgba(43,34,14,.82),rgba(13,29,28,.96))}.practice-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.practice-links a{display:inline-block;padding:11px 14px;border-radius:8px;background:linear-gradient(135deg,#f4d77d,#b98926);color:#17130a;font-weight:bold;text-decoration:none;font-size:13px}
+@media(max-width:600px){.marketplace-grid{grid-template-columns:1fr 1fr;gap:9px}.marketplace-link{padding:13px;min-height:100px}.marketplace-link b{font-size:13px}.marketplace-link span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -267,11 +277,6 @@ header,main,.welcome-overlay{position:relative;z-index:1}
 
 <main>
 <div id="message" class="hidden"></div>
-<section id="certificateVerify" class="card">
- <h2>Certificate Verification</h2><p class="small">Certificate ID enter karein ya QR code scan kar ke certificate ki authenticity check karein.</p>
- <div class="admin-toolbar"><input id="verifyCertificateId" type="text" maxlength="60" placeholder="Example: KGA-2026-ABC123" aria-label="Certificate ID"><button type="button" onclick="verifyCertificate()">Verify Certificate</button></div>
- <div id="certificateVerifyResult" class="small" aria-live="polite"></div>
-</section>
 
 <section id="auth" class="card">
 <h2>Student Login / Registration</h2>
@@ -315,13 +320,6 @@ header,main,.welcome-overlay{position:relative;z-index:1}
  <ul id="studentRecent" class="student-recent"><li>Quiz activity load ho rahi hai...</li></ul>
 </section>
 
-<section id="certificateCard" class="card certificate-card">
- <div class="certificate-mark">🏆</div>
- <h2>Course Completion Certificate</h2>
- <p id="certificateStatus" class="small">20 lessons complete karne par aap apna certificate hasil kar sakte hain.</p>
- <button id="certificateButton" onclick="printCertificate()" disabled>🔒 Complete All Lessons to Unlock</button>
- <p class="small">Ye Kashi Growth Academy ka course-completion certificate hai; Amazon ki taraf se issued ya endorsed certificate nahi hai.</p>
-</section>
 
 
 <section id="adminDashboard" class="card hidden admin-dashboard">
@@ -354,11 +352,6 @@ header,main,.welcome-overlay{position:relative;z-index:1}
   <h3>Lesson-by-Lesson Progress</h3><div id="studentDetailLessons" class="student-detail-lessons"></div>
   <h3>Quiz Attempt History</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Lesson</th><th>Score</th><th>Result</th><th>Attempt Date</th></tr></thead><tbody id="studentDetailQuizzes"></tbody></table></div>
  </div>
-</div>
-<div class="admin-section">
- <div class="admin-section-heading"><div><span class="admin-kicker">CERTIFICATE MANAGEMENT</span><h3>Issued Certificates</h3></div><button class="secondary" type="button" onclick="loadAdminCertificates()">Refresh Certificates</button></div>
- <p class="small">Issued certificates ki list aur verification IDs.</p>
- <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Student</th><th>Certificate ID</th><th>Issue Date</th><th>Verification</th></tr></thead><tbody id="adminCertificateRows"><tr><td colspan="4">Load ho raha hai...</td></tr></tbody></table></div>
 </div>
 <div class="admin-section">
  <div class="admin-section-heading"><div><span class="admin-kicker">ASSESSMENT ANALYTICS</span><h3>Recent Quiz Results</h3></div><span class="admin-count">Latest first</span></div>
@@ -404,11 +397,9 @@ header,main,.welcome-overlay{position:relative;z-index:1}
  </div>
 </div>
 
-<div class="card">
-<h2>Amazon Learning Course — 20 Lessons</h2>
-<p>Har lesson ko detail se parhein. Quiz mein 5 mein se kam az kam 4 jawab sahi dene par lesson complete hoga aur agla lesson unlock hoga.</p>
-<div id="lessons"></div>
-</div>
+<div class="card course-library">
+<div class="hub-kicker">FLAGSHIP TRAINING</div><h2>Amazon Seller Training — 20 Lessons</h2>
+<p>Har lesson ko detail se parhein. Quiz mein 5 mein se kam az kam 4 jawab sahi dene par lesson complete hoga aur agla lesson unlock hoga.</p><div id="lessons"></div></div>
 <div id="lessonArea" class="card hidden"></div>
 </section>
 </main>
@@ -1093,93 +1084,8 @@ function updateProgress(){
  const count=course.filter(item=>completed.includes(item.id)).length;
  document.getElementById("progressBar").style.width=(count/course.length*100)+"%";
  document.getElementById("progressText").textContent=count+" of "+course.length+" lessons completed";
- const certificateButton=document.getElementById("certificateButton");
- const certificateStatus=document.getElementById("certificateStatus");
- if(certificateButton&&certificateStatus){
-  const eligible=count===course.length;
-  certificateButton.disabled=!eligible;
-  certificateButton.textContent=eligible?"🏆 Print Your Certificate":"🔒 Complete All Lessons to Unlock";
-  certificateStatus.textContent=eligible?"Mubarak ho! Aap ne tamam "+course.length+" lessons pass kar liye. Apna certificate print ya PDF save karein.":(course.length-count)+" lessons baqi hain. Har lesson ka quiz pass karein.";
- }
 }
 
-
-async function getOrCreateCertificate(){
- if(!currentUser)throw new Error("Student login required.");
- const {data:existing,error:readError}=await db.from("certificates").select("certificate_id,student_name,issued_at").eq("user_id",currentUser.id).maybeSingle();
- if(readError)throw new Error("Certificate record load nahi hua: "+readError.message);
- if(existing)return existing;
- const studentName=currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Academy Student";
- const randomPart=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,"").slice(0,10):Math.random().toString(36).slice(2,12)).toUpperCase();
- const certificateId="KGA-"+new Date().getFullYear()+"-"+randomPart;
- const record={user_id:currentUser.id,certificate_id:certificateId,student_name:studentName,issued_at:new Date().toISOString(),course_name:"Amazon Seller Training Course",lessons_completed:course.length};
- const {data,error}=await db.from("certificates").insert(record).select("certificate_id,student_name,issued_at").single();
- if(error)throw new Error("Certificate issue nahi hua: "+error.message);
- return data;
-}
-async function printCertificate(){
- if(!currentUser)return;
- const count=course.filter(item=>completed.includes(item.id)).length;
- if(count!==course.length){notify("Certificate unlock karne ke liye tamam "+course.length+" lessons pass karein.");return}
- let certificate;
- try{certificate=await getOrCreateCertificate()}catch(error){notify(error.message+" Admin se database setup SQL run karwayein.");return}
- const safeName=escapeHtml(certificate.student_name||"Academy Student");
- const issueDate=new Date(certificate.issued_at).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
- const certificateId=certificate.certificate_id;
- const verifyUrl=window.location.origin+window.location.pathname+"?verify="+encodeURIComponent(certificateId);
- const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(verifyUrl);
- const win=window.open("","_blank","width=1000,height=760");
- if(!win){notify("Certificate window block ho gayi. Browser mein pop-ups allow karein aur dobara try karein.");return}
- win.document.open();
- win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kashi Growth Academy Certificate</title><style>
- *{box-sizing:border-box}body{margin:0;padding:32px;background:#f1eee6;font-family:Georgia,'Times New Roman',serif;color:#222}
- .sheet{max-width:1000px;min-height:680px;margin:auto;padding:38px;border:12px double #b58b27;background:#fffdf7;text-align:center;position:relative}
- .inner{border:1px solid #c5a64d;min-height:560px;padding:32px 24px}
- .brand{font:700 17px Arial,sans-serif;letter-spacing:5px;color:#92701c}.academy{font:700 34px Arial,sans-serif;color:#171717;margin:10px 0}
- .label{font:italic 23px Georgia;color:#80621a;margin-top:25px}.name{font:700 42px Georgia;color:#151515;border-bottom:1px solid #c5a64d;display:inline-block;padding:12px 36px;margin:18px 0}
- .desc{font:17px/1.6 Arial,sans-serif;max-width:720px;margin:10px auto}.course{font:700 23px Arial,sans-serif;color:#765913;margin:16px}
- .bottom{display:flex;justify-content:space-between;gap:25px;margin:30px 15px 0;font:14px Arial,sans-serif}.sign{min-width:230px;border-top:1px solid #777;padding-top:10px}.sign b{display:block;font:700 19px Georgia;margin-bottom:5px}
- .verify{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px auto 0;font:11px Arial,sans-serif;color:#555}.verify img{width:90px;height:90px}.id{font-weight:bold;color:#765913;margin-bottom:5px}
- .print{margin:18px auto;display:block;padding:12px 22px;background:#b58b27;color:#111;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
- @media print{body{padding:0;background:white}.sheet{max-width:none;min-height:0;height:190mm;margin:0 auto;break-inside:avoid}.print{display:none}}
- @page{size:A4 landscape;margin:8mm}
- </style></head><body><main class="sheet"><div class="inner">
- <div class="brand">KASHI GROWTH ACADEMY</div><div class="academy">Certificate of Completion</div>
- <div class="label">This certificate is proudly presented to</div><div class="name">${safeName}</div>
- <p class="desc">For successfully completing all 20 lessons of the</p><div class="course">Amazon Seller Training Course</div>
- <p class="desc">and demonstrating commitment to learning Amazon marketplace fundamentals, product research, sourcing, fulfillment, listing, SEO, pricing, advertising and seller operations.</p>
- <div class="bottom"><div class="sign"><b>Kashif Nawaz</b>Founder, Kashi Growth Academy</div><div class="sign"><b>${issueDate}</b>Date of Completion</div></div>
- <div class="verify"><img src="${qrUrl}" alt="Scan to verify certificate"><div><div class="id">Certificate ID: ${escapeHtml(certificateId)}</div><div>Scan QR code or visit:</div><div>${escapeHtml(verifyUrl)}</div><div>Independent training certificate; not affiliated with Amazon.</div></div></div>
- </div></main><button class="print" onclick="window.print()">Print / Save as PDF</button></body></html>`);
- win.document.close();
-}
-async function verifyCertificate(){
- const input=document.getElementById("verifyCertificateId"),result=document.getElementById("certificateVerifyResult");
- const certificateId=(input.value||"").trim().toUpperCase();
- if(!certificateId){result.textContent="Certificate ID enter karein.";return}
- result.textContent="Certificate verify ho raha hai...";
- const {data,error}=await db.rpc("verify_kga_certificate",{p_certificate_id:certificateId});
- if(error){result.textContent="Verification service available nahi. Database setup check karein: "+error.message;return}
- const verified=Array.isArray(data)?data[0]:data;
- if(!verified){result.textContent="❌ Certificate record nahi mila. ID dobara check karein.";return}
- const date=new Date(verified.issued_at);
- result.innerHTML="<strong style='color:#8ce0ae'>✓ Certificate Verified</strong><br>Student: "+escapeHtml(verified.student_name)+"<br>Course: "+escapeHtml(verified.course_name)+"<br>Lessons completed: "+escapeHtml(verified.lessons_completed)+"<br>Issue date: "+escapeHtml(Number.isNaN(date.getTime())?"—":date.toLocaleDateString("en-GB"))+"<br>Certificate ID: "+escapeHtml(verified.certificate_id)+"<br><span class='small'>Issued by Kashi Growth Academy. Not an Amazon-issued certificate.</span>";
-}
-async function loadAdminCertificates(){
- const body=document.getElementById("adminCertificateRows");
- if(!body||currentRole!=="admin")return;
- body.innerHTML="<tr><td colspan='4'>Certificates load ho rahe hain...</td></tr>";
- const {data,error}=await db.from("certificates").select("certificate_id,student_name,issued_at").order("issued_at",{ascending:false});
- if(error){body.innerHTML="<tr><td colspan='4'>Certificates load nahi huay. SQL setup check karein: "+escapeHtml(error.message)+"</td></tr>";return}
- body.innerHTML="";
- if(!data?.length){body.innerHTML="<tr><td colspan='4'>Abhi koi certificate issue nahi hua.</td></tr>";return}
- data.forEach(item=>{
-  const row=document.createElement("tr");
-  [item.student_name,item.certificate_id,formatDate(item.issued_at)].forEach(value=>{const cell=document.createElement("td");cell.textContent=value||"—";row.appendChild(cell)});
-  const cell=document.createElement("td"),link=document.createElement("a");
-  link.href=window.location.origin+window.location.pathname+"?verify="+encodeURIComponent(item.certificate_id);link.target="_blank";link.rel="noopener";link.textContent="Open verification";link.style.color="#f0d477";cell.appendChild(link);row.appendChild(cell);body.appendChild(row);
- });
-}
 
 function isLessonUnlocked(id){
   if(currentRole==="admin")return true;
@@ -1245,6 +1151,33 @@ function renderLessonExtras(id){
  return "<section class='lesson-deep-dive'><h3>📚 "+item.heading+"</h3>"+paragraphs+"</section><section class='lesson-qa'><h3>❓ Mukhtasar Sawal Jawab</h3><p class='small'>MCQs se pehle in sawalon ke jawab revise karein.</p>"+qa+"</section>";
 }
 
+function amazonPracticeLinks(lessonId){
+ const links={
+  1:[["Amazon Best Sellers","https://www.amazon.com/Best-Sellers/zgbs"],["Amazon Seller Central","https://sellercentral.amazon.com/"]],
+  2:[["Seller registration","https://sell.amazon.com/"],["Seller Central","https://sellercentral.amazon.com/"]],
+  3:[["Amazon Best Sellers","https://www.amazon.com/Best-Sellers/zgbs"]],
+  4:[["Amazon selling resources","https://sell.amazon.com/"]],
+  5:[["FBA fulfillment guide","https://sell.amazon.com/fulfillment-by-amazon"]],
+  6:[["Manage product listings","https://sellercentral.amazon.com/"]],
+  7:[["Amazon Ads learning","https://advertising.amazon.com/"]],
+  8:[["Amazon Revenue Calculator","https://sellercentral.amazon.com/hz/fba/profitabilitycalculator/index?lang=en_US"]],
+  9:[["Amazon Ads console","https://advertising.amazon.com/"]],
+  10:[["Seller Central orders","https://sellercentral.amazon.com/"]],
+  11:[["Seller Central reports","https://sellercentral.amazon.com/"]],
+  12:[["Amazon Seller University","https://sell.amazon.com/learn"]],
+  13:[["Amazon Brand Registry","https://brandservices.amazon.com/"]],
+  14:[["Seller Central inventory","https://sellercentral.amazon.com/"]],
+  15:[["FBA shipment guidance","https://sell.amazon.com/fulfillment-by-amazon"]],
+  16:[["Seller Central messages","https://sellercentral.amazon.com/"]],
+  17:[["Seller Central returns","https://sellercentral.amazon.com/"]],
+  18:[["Seller Central business reports","https://sellercentral.amazon.com/"]],
+  19:[["Amazon Ads campaign console","https://advertising.amazon.com/"]],
+  20:[["Amazon Seller University","https://sell.amazon.com/learn"],["Seller Central","https://sellercentral.amazon.com/"]]
+ };
+ const items=links[lessonId]||[["Amazon Seller Central","https://sellercentral.amazon.com/"]];
+ return "<section class='lesson-deep-dive practice-panel'><h3>🚀 Ab Practical Kaam Karein</h3><p>Lesson ke baad official Amazon tools par practice karein. Login se pehle website ka domain check kar lein.</p><div class='practice-links'>"+items.map(item=>"<a href='"+item[1]+"' target='_blank' rel='noopener'>"+item[0]+" ↗</a>").join("")+"</div></section>";
+}
+
 function openLesson(id){
  if(!isLessonUnlocked(id)){
   notify("Pehle pichla lesson pass karein. Us ke baad yeh lesson unlock hoga.");
@@ -1258,6 +1191,7 @@ function openLesson(id){
   lessonVisual(currentLesson.id)+
   "<div class='lesson-content'>"+currentLesson.body+"</div>"+
   renderLessonExtras(currentLesson.id)+
+  amazonPracticeLinks(currentLesson.id)+
   "<hr><h3>Lesson Quiz</h3>"+
   "<p class='small'>5 sawalat ke jawab dein. Pass hone ke liye kam az kam 4 sahi jawab zaroori hain.</p>"+
   "<div id='quizForm'></div>"+
@@ -1642,9 +1576,6 @@ db.auth.onAuthStateChange((event)=>{
   notify("Email link verify ho gaya. Ab apna naya password set karein.");
  }
 });
-
-const verifyParam=new URLSearchParams(window.location.search).get("verify");
-if(verifyParam){document.getElementById("verifyCertificateId").value=verifyParam;window.addEventListener("load",()=>verifyCertificate())}
 
 db.auth.getSession().then(({data,error})=>{
  if(error){console.error(error.message);return}
