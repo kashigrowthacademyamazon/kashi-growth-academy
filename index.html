@@ -1025,11 +1025,8 @@ function selectCourse(key){
  if(!selected){notify("Yeh course filhal available nahi.");return;}
  const chosen=Array.isArray(selected.lessons)?selected.lessons:[];
  if(!chosen.length){notify(selected.title+" ke lessons load nahi huay. Page refresh karein; agar masla rahe to support ko batayein.");return;}
- // Keep each marketplace course's progress in a separate ID range in Supabase.
- const courseOffsets={amazon:0,daraz:1000,alibaba:2000,ebay:3000,etsy:4000,walmart:5000,shopify:6000,tiktok:7000};
- const offset=courseOffsets[key]??8000;
  activeCourseKey=key;
- course=chosen.map((lesson,index)=>({...lesson,originalId:Number(lesson.id)||index+1,id:offset+(Number(lesson.id)||index+1)}));
+ course=chosen.map((lesson,index)=>({...lesson,lessonNumber:index+1}));
  currentLesson=null;
  const area=document.getElementById("lessonArea");
  if(area)area.classList.add("hidden");
@@ -1352,7 +1349,7 @@ function renderLessons(){
 }
 
 
-function lessonVisual(id){
+function lessonVisual(id,lessonNumber,lesson){
  const examples={
   1:{emoji:"🛒",title:"Amazon Marketplace ka example",desc:"Customer Amazon par product search karta hai, seller listing dekhta hai aur order place karta hai.",flow:["Seller","Product Listing","Customer"]},
   2:{emoji:"🧑‍💻",title:"Seller Account Setup",desc:"Seller apni business details, email, identity aur bank information de kar Seller Central account setup karta hai.",flow:["Details","Verification","Seller Central"]},
@@ -1375,10 +1372,19 @@ function lessonVisual(id){
   19:{emoji:"🎯",title:"PPC Optimization & Advertising Improvement",desc:"Search term, bids aur campaign results ko regularly optimize karein.",flow:["Search Terms","Bids","Optimize"]},
   20:{emoji:"🚀",title:"Scaling, Growth Plan & Final Action",desc:"Stable operations ke baad controlled aur sustainable growth plan banayein.",flow:["Stable Base","Growth Plan","Scale"]}
  };
- const item=examples[id]||examples[1];
+ const platformNames={amazon:"Amazon",daraz:"Daraz",alibaba:"Alibaba.com",ebay:"eBay",etsy:"Etsy",walmart:"Walmart Marketplace",shopify:"Shopify",tiktok:"TikTok Shop"};
+ const platform=platformNames[activeCourseKey]||"Marketplace";
+ const cleanTitle=(lesson&&lesson.title?lesson.title:"Practical Training").replace(/^Lesson\s+\d+\s*[—-]\s*/,"");
+ const platformFlows={daraz:["Daraz Seller Center","Shop & Products","Orders & Growth"],alibaba:["Supplier Research","B2B Product Listing","Buyer Enquiries"],ebay:["eBay Seller Hub","Listings & Orders","Customer Service"],etsy:["Etsy Shop Manager","Creative Listings","Orders & Reviews"],walmart:["Walmart Seller Center","Catalog & Fulfillment","Performance"],shopify:["Shopify Admin","Online Store","Orders & Analytics"],tiktok:["TikTok Seller Center","Product & Content","Orders & Analytics"]};
+ const item=activeCourseKey==="amazon"?(examples[lessonNumber]||examples[1]):{
+  emoji:({daraz:"🛍️",alibaba:"🏭",ebay:"🌐",etsy:"🎨",walmart:"🏬",shopify:"🛒",tiktok:"🎵"})[activeCourseKey]||"📘",
+  title:platform+" — "+cleanTitle,
+  desc:"Is lesson mein "+platform+" par "+cleanTitle.toLowerCase()+" ka practical tareeqa samjhein. Official seller portal mein steps verify karein aur apni shop ke mutabiq practice karein.",
+  flow:platformFlows[activeCourseKey]||["Learn","Practice","Review"]
+ };
  const samplePics={"11":[{"src":"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=420&q=75","caption":"Seller dashboard"},{"src":"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=420&q=75","caption":"Sales reports"},{"src":"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=420&q=75","caption":"Business workspace"}],"12":[{"src":"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=420&q=75","caption":"Policy documents"},{"src":"https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=420&q=75","caption":"Business review"},{"src":"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=420&q=75","caption":"Compliance checklist"}],"13":[{"src":"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=420&q=75","caption":"Product identity"},{"src":"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=420&q=75","caption":"Packaging sample"},{"src":"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=420&q=75","caption":"Product differentiation"}],"14":[{"src":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=420&q=75","caption":"Warehouse stock"},{"src":"https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=420&q=75","caption":"Inventory shelves"},{"src":"https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=420&q=75","caption":"Stock handling"}],"15":[{"src":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=420&q=75","caption":"Shipping cartons"},{"src":"https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=420&q=75","caption":"Parcel preparation"},{"src":"https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=420&q=75","caption":"Delivery workflow"}],"16":[{"src":"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=420&q=75","caption":"Customer support"},{"src":"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=420&q=75","caption":"Team communication"},{"src":"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=420&q=75","caption":"Buyer assistance"}],"17":[{"src":"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=420&q=75","caption":"Customer service"},{"src":"https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=420&q=75","caption":"Feedback handling"},{"src":"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=420&q=75","caption":"Issue resolution"}],"18":[{"src":"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=420&q=75","caption":"Performance dashboard"},{"src":"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=420&q=75","caption":"Business analytics"},{"src":"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=420&q=75","caption":"Profit planning"}],"19":[{"src":"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=420&q=75","caption":"Ad performance"},{"src":"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=420&q=75","caption":"Campaign analytics"},{"src":"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=420&q=75","caption":"Search data"}],"20":[{"src":"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=420&q=75","caption":"Growth planning"},{"src":"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=420&q=75","caption":"Team strategy"},{"src":"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=420&q=75","caption":"Business review"}]}[id]||[];
  const gallery=samplePics.map(pic=>"<figure><img loading='lazy' src='"+pic.src+"' alt='"+pic.caption+"'><figcaption>"+pic.caption+"</figcaption></figure>").join("");
- return "<div class='lesson-visual'><div class='lesson-visual-art'>"+item.emoji+"</div><div class='lesson-visual-copy'><small>QUICK VISUAL EXAMPLE • LESSON "+id+"</small><b>"+item.title+"</b><p>"+item.desc+"</p><p style='margin-top:8px;color:#f0d477;font-size:11px;font-weight:bold'>"+item.flow.join("　➜　")+"</p></div></div><div class='lesson-sample-gallery'><h3>📸 Sample Pictures</h3>"+gallery+"</div>";
+ return "<div class='lesson-visual'><div class='lesson-visual-art'>"+item.emoji+"</div><div class='lesson-visual-copy'><small>QUICK VISUAL EXAMPLE • LESSON "+(lessonNumber||id)+"</small><b>"+item.title+"</b><p>"+item.desc+"</p><p style='margin-top:8px;color:#f0d477;font-size:11px;font-weight:bold'>"+item.flow.join("　➜　")+"</p></div></div><div class='lesson-sample-gallery'><h3>📸 Sample Pictures</h3>"+gallery+"</div>";
 }
 
 
@@ -1442,11 +1448,11 @@ function openLesson(id){
  area.classList.remove("hidden");
  area.innerHTML=
   "<h2>"+currentLesson.title+"</h2>"+
-  lessonVisual(currentLesson.originalId||currentLesson.id)+
+  lessonVisual(currentLesson.id,currentLesson.lessonNumber,currentLesson)+
   coursePresentation(currentLesson)+
   "<div class='lesson-content'>"+currentLesson.body+"</div>"+
-  renderLessonExtras(currentLesson.originalId||currentLesson.id)+
-  (currentLesson.practice?marketplacePracticeLinks(currentLesson.practice):amazonPracticeLinks(currentLesson.originalId||currentLesson.id))+
+  renderLessonExtras(currentLesson.id)+
+  (currentLesson.practice?marketplacePracticeLinks(currentLesson.practice):amazonPracticeLinks(currentLesson.id))+
   "<hr><h3>Lesson Quiz</h3>"+
   "<p class='small'>5 sawalat ke jawab dein. Pass hone ke liye kam az kam 4 sahi jawab zaroori hain.</p>"+
   "<div id='quizForm'></div>"+
@@ -1543,7 +1549,7 @@ function showStudentDetails(studentId){
   const lessonProgress=progress.find(item=>Number(item.lesson_id)===Number(lesson.id)&&item.completed);
   const lessonAttempts=attempts.filter(item=>Number(item.lesson_id)===Number(lesson.id));
   const card=document.createElement("div");card.className="student-detail-lesson";
-  const heading=document.createElement("b");heading.textContent="Lesson "+(lesson.originalId||lesson.id)+": "+lesson.title.replace(new RegExp("^Lesson\\s*\\d+\\s*[—-]\\s*"),"");
+  const heading=document.createElement("b");heading.textContent="Lesson "+(lesson.lessonNumber||lesson.id)+": "+lesson.title.replace(new RegExp("^Lesson\\s*\\d+\\s*[—-]\\s*"),"");
   const detail=document.createElement("small");detail.textContent=(lessonProgress?"Completed":lessonAttempts.length?"Attempted, not completed":"Not started")+" • "+lessonAttempts.length+" quiz attempt(s)";
   card.append(heading,detail);lessonsBox.appendChild(card);
  });
