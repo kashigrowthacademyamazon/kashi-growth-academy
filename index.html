@@ -175,7 +175,20 @@ header,main,.welcome-overlay{position:relative;z-index:1}
 
 /* Admin individual student report */
 .student-detail-panel{margin:16px 0;padding:18px;border:1px solid #806326;border-radius:12px;background:linear-gradient(145deg,#211d12,#101a1c)}.student-detail-panel h3{margin-top:0}.student-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}.student-detail-stat{padding:12px;border:1px solid #514521;border-radius:9px;background:#171b19}.student-detail-stat small{display:block;color:#cfc6ac}.student-detail-stat b{display:block;color:#f4d477;font-size:20px;margin-top:5px}.student-detail-lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}.student-detail-lesson{padding:10px;border:1px solid #3d4842;border-radius:8px;background:#151a19;font-size:12px}.student-detail-lesson b{display:block;color:#f0d477;margin-bottom:4px}.student-detail-lesson small{color:#c4c9c2}.activity-pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}.activity-active{color:#8ce0ae;background:#123322;border:1px solid #397b54}.activity-inactive{color:#e5c77a;background:#332a15;border:1px solid #806326}.admin-table tbody tr.student-row-click{cursor:pointer}.admin-table tbody tr.student-row-click:focus{outline:2px solid #f0c64b;outline-offset:-2px}.admin-table tbody tr.student-row-selected{background:rgba(212,171,65,.16)}
-@media print{body *{visibility:hidden!important}#studentDetailPanel:not(.hidden),#studentDetailPanel:not(.hidden) *{visibility:visible!important}#studentDetailPanel:not(.hidden){display:block!important;position:absolute;left:0;top:0;width:100%;margin:0;padding:18px;background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}#studentDetailPanel h3,#studentDetailPanel b{color:#111!important}#studentDetailPanel p,#studentDetailPanel small,#studentDetailPanel td,#studentDetailPanel th{color:#222!important}#studentDetailPanel .admin-section-heading button{display:none!important}#studentDetailPanel .student-detail-stat,#studentDetailPanel .student-detail-lesson{background:#fff!important;border:1px solid #bbb!important;break-inside:avoid}#studentDetailPanel table{border-collapse:collapse!important}#studentDetailPanel th,#studentDetailPanel td{border:1px solid #aaa!important}}\n</style>
+@media print{body *{visibility:hidden!important}#studentDetailPanel:not(.hidden),#studentDetailPanel:not(.hidden) *{visibility:visible!important}#studentDetailPanel:not(.hidden){display:block!important;position:absolute;left:0;top:0;width:100%;margin:0;padding:18px;background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}#studentDetailPanel h3,#studentDetailPanel b{color:#111!important}#studentDetailPanel p,#studentDetailPanel small,#studentDetailPanel td,#studentDetailPanel th{color:#222!important}#studentDetailPanel .admin-section-heading button{display:none!important}#studentDetailPanel .student-detail-stat,#studentDetailPanel .student-detail-lesson{background:#fff!important;border:1px solid #bbb!important;break-inside:avoid}#studentDetailPanel table{border-collapse:collapse!important}#studentDetailPanel th,#studentDetailPanel td{border:1px solid #aaa!important}}\n
+/* Improve quiz readability and tap targets, especially on phones */
+#lessonArea .question{padding:16px 0}
+#lessonArea .question>b{display:block;font-size:18px;line-height:1.55;margin-bottom:12px;color:#fff0bd}
+#lessonArea .question label{display:flex;align-items:flex-start;gap:10px;margin:11px 0;padding:11px 12px;border:1px solid #514521;border-radius:9px;background:rgba(255,255,255,.035);font-size:17px;line-height:1.5;cursor:pointer}
+#lessonArea .question label input[type=radio]{width:19px;min-width:19px;height:19px;margin:2px 0 0;accent-color:#d6aa32}
+@media(max-width:600px){
+ #lessonArea .question>b{font-size:19px;line-height:1.55}
+ #lessonArea .question label{font-size:18px;line-height:1.55;padding:13px 12px;gap:11px}
+ #lessonArea .question label input[type=radio]{width:21px;min-width:21px;height:21px}
+ #lessonArea>p.small{font-size:15px;line-height:1.6}
+ #lessonArea>button{font-size:17px;padding:14px 18px}
+}
+</style>
 </head>
 <body>
 
