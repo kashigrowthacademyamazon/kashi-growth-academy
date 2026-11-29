@@ -282,6 +282,13 @@ main{max-width:none;margin:0;padding:0;overflow:hidden}
 @media(max-width:640px){.site-header{height:70px;padding:0 17px}.main-nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#101a14;border-bottom:1px solid #514326;flex-direction:column;gap:18px}.nav-open .main-nav{display:flex}.header-cta{margin-left:auto;margin-right:10px;padding:9px 12px;font-size:10px}.mobile-nav-toggle{display:block}.agency-hero{padding:42px 20px 0;min-height:0}.hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-copy{padding:10px 0 5px}.hero-copy h1{font-size:clamp(48px,14vw,68px);letter-spacing:-2.8px;margin:22px 0 17px}.hero-lead{font-size:13px}.hero-actions{margin-top:22px}.btn-gold,.btn-outline{padding:13px 14px;font-size:10px;gap:10px}.hero-proof{margin-top:28px}.hero-visual{height:330px;transform:scale(.88);transform-origin:top center;margin-bottom:-30px}.orbit-a{width:320px;height:190px}.orbit-b{width:270px;height:300px}.float-amazon{left:0;top:30px}.float-daraz{right:-5px;top:125px}.float-global{left:0;bottom:35px}.hero-bottom{padding:15px 0;flex-wrap:wrap;font-size:7px}.hero-bottom span:last-child{display:none}.trust-strip{gap:10px;padding:15px;font-size:7px}.intro-section,.method-section,.faq-section{padding:70px 22px}.intro-grid{grid-template-columns:1fr;gap:18px;margin-top:20px}.intro-grid h2,.section-heading h2,.method-heading h2,.faq-section h2{font-size:36px}.section-heading{display:block}.section-heading>p{margin-top:16px}.programs-section{padding:70px 18px}.public-program-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.public-program{min-height:150px;padding:16px 13px}.program-number{left:13px;top:14px;font-size:7px}.public-program>b{font-size:18px}.public-program>small{font-size:9px}.program-arrow{right:12px;bottom:13px}.programs-foot{font-size:7px}.method-grid{grid-template-columns:1fr 1fr;gap:7px}.method-grid article{padding:17px 13px}.method-grid h3{font-size:13px}.method-grid p{font-size:10px}.method-icon{margin:15px 0 10px}.cta-band{margin:0 16px 60px;padding:28px 22px;display:block}.cta-band .btn-gold{margin-top:22px}.site-footer{grid-template-columns:1fr 1fr;padding:40px 22px 18px;gap:28px 18px}.footer-main{grid-column:1/-1}.footer-bottom{flex-direction:column;line-height:1.7}.footer-brand .brand-name{font-size:12px}#auth{margin:35px 14px;padding:22px}#academy{margin:20px auto;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.public-program,.btn-gold,.btn-outline{transition:none}}
 
+
+/* KGA signature gold identity */
+.brand-lockup{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-logo{width:76px;height:42px;flex:0 0 auto;filter:drop-shadow(0 2px 8px rgba(229,184,62,.22))}
+.brand-name{display:flex;flex-direction:column;color:#f7f0dc;font-size:15px;font-weight:800;letter-spacing:1.3px;line-height:1.08}
+.brand-name b{color:#e8bd4d}.brand-name small{font-size:9px;letter-spacing:3.6px;color:#c9a64b;margin-top:4px}
+@media(max-width:560px){.brand-logo{width:58px;height:34px}.brand-lockup{gap:6px}.brand-name{font-size:12px}.brand-name small{font-size:8px}}
 </style>
 </head>
 <body>
@@ -336,8 +343,17 @@ main{max-width:none;margin:0;padding:0;overflow:hidden}
 
 
 <header class="site-header">
- <a class="brand-lockup" href="#" aria-label="Kashi Growth Academy home">
-  <span class="brand-mark">K<span>G</span></span>
+ <a class="brand-lockup" href="#home" aria-label="Kashi Growth Academy home">
+  <svg class="brand-logo" viewBox="0 0 220 92" role="img" aria-label="KGA Kashi Growth Academy logo">
+   <defs><linearGradient id="kgaGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".48" stop-color="#e5b83e"/><stop offset="1" stop-color="#9c6b17"/></linearGradient></defs>
+   <path d="M19 65 Q110 3 201 65" fill="none" stroke="url(#kgaGold)" stroke-width="2.5"/>
+   <path d="M37 66 L37 25 L61 25 L82 48 L103 25 L126 25 L126 66 L103 66 L103 49 L82 70 L61 49 L61 66Z" fill="url(#kgaGold)"/>
+   <path d="M128 65 L151 25 L176 25 L198 65 L176 65 L163 43 L151 65Z" fill="url(#kgaGold)"/>
+   <path d="M145 52 L174 35 L171 29 L192 27 L185 47 L181 40 L151 59Z" fill="#fff0a6"/>
+   <path d="M83 14 L112 4 L141 14 L112 24Z" fill="url(#kgaGold)" stroke="#fff0a6" stroke-width="1"/>
+   <path d="M141 14 V25" stroke="#e5b83e" stroke-width="2"/><path d="M22 75 Q110 88 198 75" fill="none" stroke="#b98926" stroke-width="2"/>
+   <text x="110" y="88" text-anchor="middle" fill="#f5d477" font-size="8" font-family="Arial" letter-spacing="2">GROWTH ACADEMY</text>
+  </svg>
   <span class="brand-name">KASHI <b>GROWTH</b><small>ACADEMY</small></span>
  </a>
  <nav class="main-nav" aria-label="Main navigation">
