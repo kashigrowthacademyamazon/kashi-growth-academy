@@ -1063,6 +1063,7 @@ function closeWelcome(){
 
 async function signup(){
  clearNotify();
+ if(!db){notify("Registration service load nahi hui. Page refresh karke dobara try karein.");return;}
  const full_name=document.getElementById("name").value.trim();
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
@@ -1784,19 +1785,30 @@ async function sendAdminReply(){
  input.value="";await loadAdminMessages();notify("Reply student ko bhej diya gaya.");
 }
 
-db.auth.onAuthStateChange((event)=>{
- if(event==="PASSWORD_RECOVERY"){
-  document.getElementById("auth").classList.add("hidden");
-  document.getElementById("academy").classList.add("hidden");
-  document.getElementById("resetPassword").classList.remove("hidden");
-  notify("Email link verify ho gaya. Ab apna naya password set karein.");
- }
-});
+if(db){
+ db.auth.onAuthStateChange((event)=>{
+  if(event==="PASSWORD_RECOVERY"){
+   document.getElementById("auth").classList.add("hidden");
+   document.getElementById("academy").classList.add("hidden");
+   document.getElementById("resetPassword").classList.remove("hidden");
+   notify("Email link verify ho gaya. Ab apna naya password set karein.");
+  }
+ });
 
-db.auth.getSession().then(({data,error})=>{
- if(error){console.error(error.message);return}
- if(data.session)startAcademy(data.session.user);
-});
+ db.auth.getSession().then(({data,error})=>{
+  if(error){console.error("KGA session error:",error.message);return}
+  if(data.session)startAcademy(data.session.user);
+ }).catch(error=>{
+  console.error("KGA session startup error:",error);
+  notify("Login service se rabta nahi ho raha. Internet check karke page refresh karein.");
+ });
+}else{
+ console.error("KGA: Supabase library/client did not load.");
+ window.addEventListener("DOMContentLoaded",()=>{
+  const box=document.getElementById("message");
+  if(box){box.textContent="Login service load nahi hui. Internet check karein aur page refresh karein.";box.classList.remove("hidden");}
+ });
+}
 </script>
 </body>
 </html>
