@@ -1418,7 +1418,10 @@ function amazonPracticeLinks(lessonId){
 
 function coursePresentation(lesson){
  const title=lesson.title.replace(/^Lesson\s+\d+\s*[—-]\s*/,"");
- const steps=(lesson.practice||"Research • Plan • Practice").split(/[,.]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+ // Marketplace lessons store practice as [portal name, portal URL], while some lessons may use plain text.
+ const practiceValue=lesson.practice;
+ const practiceText=Array.isArray(practiceValue)?practiceValue[0]:practiceValue;
+ const steps=String(practiceText||"Research • Plan • Practice").split(/[,.•]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
  const flow=(steps.length?steps:["Understand concept","See practical example","Complete task"]).map(x=>"<span>"+escapeHtml(x.slice(0,58))+"</span>").join("");
  const key=activeCourseKey||"course";
  const search=encodeURIComponent((courseCatalog[key]?courseCatalog[key].title:"ecommerce")+" "+title+" tutorial Urdu");
