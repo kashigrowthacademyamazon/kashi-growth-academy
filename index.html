@@ -306,6 +306,23 @@ header,main,.welcome-overlay{position:relative;z-index:1}
 <p id="progressText" class="small">0 of 20 lessons completed</p>
 </div>
 
+<section class="card marketplace-hub">
+ <div class="hub-kicker">MULTI-MARKETPLACE LEARNING</div>
+ <h2>Marketplace Practice Center</h2>
+ <p class="small">Har lesson ke baad official seller portals par practice karein. Login se pehle website ka domain check karein.</p>
+ <div class="marketplace-grid">
+  <a class="marketplace-link featured" href="https://sellercentral.amazon.com/" target="_blank" rel="noopener"><b>Amazon Seller Central</b><span>Listings, orders, inventory & reports ↗</span></a>
+  <a class="marketplace-link" href="https://sellercenter.daraz.pk/" target="_blank" rel="noopener"><b>Daraz Seller Center</b><span>Pakistan marketplace operations ↗</span></a>
+  <a class="marketplace-link" href="https://seller.alibaba.com/" target="_blank" rel="noopener"><b>Alibaba.com Seller</b><span>B2B wholesale selling ↗</span></a>
+  <a class="marketplace-link" href="https://www.ebay.com/sellercenter" target="_blank" rel="noopener"><b>eBay Seller Center</b><span>Marketplace selling ↗</span></a>
+  <a class="marketplace-link" href="https://www.etsy.com/sell" target="_blank" rel="noopener"><b>Etsy</b><span>Handmade & creative products ↗</span></a>
+  <a class="marketplace-link" href="https://marketplace.walmart.com/" target="_blank" rel="noopener"><b>Walmart Marketplace</b><span>Seller portal ↗</span></a>
+  <a class="marketplace-link" href="https://www.shopify.com/" target="_blank" rel="noopener"><b>Shopify</b><span>Apna online store ↗</span></a>
+  <a class="marketplace-link" href="https://seller.tiktok.com/" target="_blank" rel="noopener"><b>TikTok Shop</b><span>Social commerce ↗</span></a>
+ </div>
+ <p class="small">Daraz, Alibaba aur doosre platforms ke complete lessons, quizzes aur progress modules aglay phase mein add honge.</p>
+</section>
+
 <section id="studentDashboard" class="card student-dashboard hidden">
  <div class="admin-heading"><div><span class="admin-kicker">YOUR LEARNING HUB</span><h2>Student Dashboard</h2><p class="small">Apni learning progress aur quiz performance yahan dekhein.</p></div><button class="secondary" type="button" onclick="loadStudentDashboard()">↻ Refresh</button></div>
  <div class="student-stat-grid">
@@ -1477,7 +1494,7 @@ async function loadAdminDashboard(){
   });
  }
  adminMessage.textContent="Dashboard update ho gaya.";
- await loadAdminCertificates();
+
 }
 
 
