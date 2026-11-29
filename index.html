@@ -1099,6 +1099,7 @@ async function loadStudentDashboard(){
  const {data,error}=await db.from("quiz_attempts")
   .select("lesson_id,score,total_questions,attempted_at")
   .eq("user_id",currentUser.id)
+  .in("lesson_id",course.map(lesson=>lesson.id))
   .order("attempted_at",{ascending:false})
   .limit(100);
  if(error){
@@ -1303,7 +1304,7 @@ async function submitQuiz(){
   if(!completed.includes(currentLesson.id))completed.push(currentLesson.id);
   updateProgress();
   renderLessons();
-  if(currentLesson.id===course.length){
+  if(currentLesson.id===course[course.length-1].id){
    notify("Mubarak ho! Aap ne tamam "+course.length+" lessons complete kar liye! 🎉");
   }else{
    notify("Mubarak ho! Score "+score+"/"+total+". Lesson complete! Agla lesson unlock ho gaya.");
