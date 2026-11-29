@@ -1025,7 +1025,12 @@ function selectCourse(key){
  if(!selected){notify("Yeh course filhal available nahi.");return;}
  const chosen=Array.isArray(selected.lessons)?selected.lessons:[];
  if(!chosen.length){notify(selected.title+" ke lessons load nahi huay. Page refresh karein; agar masla rahe to support ko batayein.");return;}
- activeCourseKey=key;course=chosen;currentLesson=null;
+ // Keep each marketplace course's progress in a separate ID range in Supabase.
+ const courseOffsets={amazon:0,daraz:1000,alibaba:2000,ebay:3000,etsy:4000,walmart:5000,shopify:6000,tiktok:7000};
+ const offset=courseOffsets[key]??8000;
+ activeCourseKey=key;
+ course=chosen.map((lesson,index)=>({...lesson,originalId:Number(lesson.id)||index+1,id:offset+(Number(lesson.id)||index+1)}));
+ currentLesson=null;
  const area=document.getElementById("lessonArea");
  if(area)area.classList.add("hidden");
  const heading=document.getElementById("courseHeading");
@@ -1437,11 +1442,11 @@ function openLesson(id){
  area.classList.remove("hidden");
  area.innerHTML=
   "<h2>"+currentLesson.title+"</h2>"+
-  lessonVisual(currentLesson.id)+
+  lessonVisual(currentLesson.originalId||currentLesson.id)+
   coursePresentation(currentLesson)+
   "<div class='lesson-content'>"+currentLesson.body+"</div>"+
-  renderLessonExtras(currentLesson.id)+
-  (currentLesson.practice?marketplacePracticeLinks(currentLesson.practice):amazonPracticeLinks(currentLesson.id))+
+  renderLessonExtras(currentLesson.originalId||currentLesson.id)+
+  (currentLesson.practice?marketplacePracticeLinks(currentLesson.practice):amazonPracticeLinks(currentLesson.originalId||currentLesson.id))+
   "<hr><h3>Lesson Quiz</h3>"+
   "<p class='small'>5 sawalat ke jawab dein. Pass hone ke liye kam az kam 4 sahi jawab zaroori hain.</p>"+
   "<div id='quizForm'></div>"+
@@ -1538,7 +1543,7 @@ function showStudentDetails(studentId){
   const lessonProgress=progress.find(item=>Number(item.lesson_id)===Number(lesson.id)&&item.completed);
   const lessonAttempts=attempts.filter(item=>Number(item.lesson_id)===Number(lesson.id));
   const card=document.createElement("div");card.className="student-detail-lesson";
-  const heading=document.createElement("b");heading.textContent="Lesson "+lesson.id+": "+lesson.title.replace(new RegExp("^Lesson\\s*\\d+\\s*[—-]\\s*"),"");
+  const heading=document.createElement("b");heading.textContent="Lesson "+(lesson.originalId||lesson.id)+": "+lesson.title.replace(new RegExp("^Lesson\\s*\\d+\\s*[—-]\\s*"),"");
   const detail=document.createElement("small");detail.textContent=(lessonProgress?"Completed":lessonAttempts.length?"Attempted, not completed":"Not started")+" • "+lessonAttempts.length+" quiz attempt(s)";
   card.append(heading,detail);lessonsBox.appendChild(card);
  });
