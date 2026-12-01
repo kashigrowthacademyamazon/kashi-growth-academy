@@ -40,11 +40,26 @@
 <section class="section" id="story" style="padding-top:5px"><div class="feature"><div class="feature-art">✿</div><div class="feature-copy"><div class="eyebrow">The Kashi feeling</div><h2>Little details.<br>Lovely moments.</h2><p>Kashi Brand brings together beautiful accessories and thoughtful finds that make everyday moments feel a little more special. Explore our own collection and handpicked finds from trusted shops.</p><a class="primary" href="#shop">Discover Kashi <span>→</span></a></div></div></section>
 <section class="newsletter"><h2>Stay in the lovely loop</h2><p>New finds, special picks and a little inspiration — coming your way.</p><form onsubmit="event.preventDefault();toast('Thank you! Newsletter signup will be connected in the next setup step.');"><input type="email" required placeholder="Your email address"><button type="submit">Join us</button></form></section>
 </main>
+<div class="notice" style="text-align:center">Follow Kashi Brand:
+<a href="https://www.instagram.com/kashibrandofficial/?hl=en" target="_blank" rel="noopener">Instagram</a> ·
+<a href="https://www.facebook.com/profile.php?id=61595335678800" target="_blank" rel="noopener">Facebook</a> ·
+<a href="https://www.tiktok.com/@kashibrandofficial" target="_blank" rel="noopener">TikTok</a> ·
+<a href="https://www.youtube.com/@Kashibrandofficial" target="_blank" rel="noopener">YouTube</a> ·
+<a href="https://www.pinterest.com/kashibrandofficial/" target="_blank" rel="noopener">Pinterest</a> ·
+<a href="https://whatsapp.com/channel/0029VbDaAYK6buMLKjdKJI23" target="_blank" rel="noopener">WhatsApp Channel</a></div>
 <div class="notice">Affiliate disclosure: Some items may be recommended through affiliate links. If you buy through an eligible link, Kashi Brand may earn a commission at no extra cost to you. Product prices and availability are controlled by the original seller and may change.</div>
 <footer class="footer" id="contact"><div class="footer-inner">
 <div><a class="brand" href="#">KASHI<small style="color:#c9ad86">BRAND</small></a><p>Thoughtful little treasures, timeless accessories and lovely finds. Thank you for being part of Kashi.</p></div>
 <div><h4>Explore</h4><a href="#collections">Collections</a><a href="#shop">Shop all</a><a href="#story">Our story</a></div>
-<div><h4>Get in touch</h4><a href="mailto:hello@kashibrand.com">Email us</a><a href="#contact">Instagram · Facebook</a><a href="#contact">Shipping & Returns</a></div>
+<div><h4>Get in touch</h4>
+<a href="https://wa.me/923077996026" target="_blank" rel="noopener">WhatsApp Orders</a>
+<a href="https://whatsapp.com/channel/0029VbDaAYK6buMLKjdKJI23" target="_blank" rel="noopener">WhatsApp Channel</a>
+<a href="https://www.instagram.com/kashibrandofficial/?hl=en" target="_blank" rel="noopener">Instagram</a>
+<a href="https://www.facebook.com/profile.php?id=61595335678800" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.tiktok.com/@kashibrandofficial" target="_blank" rel="noopener">TikTok</a>
+<a href="https://www.youtube.com/@Kashibrandofficial" target="_blank" rel="noopener">YouTube</a>
+<a href="https://www.pinterest.com/kashibrandofficial/" target="_blank" rel="noopener">Pinterest</a>
+<a href="#contact">Shipping & Returns</a></div>
 </div><div class="copyright"><span>© <span id="year"></span> Kashi Brand. All rights reserved.</span><span>Made with care.</span></div></footer>
 <div class="toast" id="toast"></div>
 <script>
@@ -62,7 +77,7 @@ let activeFilter="All";
 const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
 function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function render(){const q=(document.getElementById("search").value||"").toLowerCase();const list=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q));document.getElementById("count").textContent=list.length+" curated finds";const root=document.getElementById("products");if(!list.length){root.innerHTML='<div class="empty">No products found. Try another search.</div>';return}root.innerHTML=list.map(p=>'<article class="product"><div class="product-image" style="background:'+p.bg+'"><span class="tag">'+(p.type==="own"?"Kashi collection":"Handpicked find")+'</span><span class="art" aria-hidden="true">'+p.emoji+'</span><button class="heart" aria-label="Save product" onclick="toast(\\'Saved for later!\\')">♡</button></div><div class="product-info"><div class="product-type">'+p.category+'</div><h3>'+p.name+'</h3><div class="product-bottom"><span class="price">'+(p.type==="own"?money(p.price):"View seller price")+'</span><button class="product-action" onclick="buy(\\''+p.id+'\\')">'+(p.type==="own"?"Order now":"View deal")+' ↗</button></div></div></article>').join("")}
-function buy(id){const p=products.find(x=>x.id===id);if(!p)return;if(p.type==="affiliate"){if(p.url){window.open(p.url,"_blank","noopener");}else toast("This affiliate item is a demo. Add your approved tracking link before publishing.");return}toast("Own-product ordering will be connected after we add your WhatsApp number.");}
+function buy(id){const p=products.find(x=>x.id===id);if(!p)return;if(p.type==="affiliate"){if(p.url){window.open(p.url,"_blank","noopener");}else toast("This affiliate item is a demo. Add your approved tracking link before publishing.");return}const msg="Assalam-o-Alaikum Kashi Brand! I want to order: "+p.name+". Please share availability and delivery details.";window.open("https://wa.me/923077996026?text="+encodeURIComponent(msg),"_blank","noopener");}
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
 document.querySelectorAll(".category").forEach(a=>a.addEventListener("click",()=>{activeFilter=a.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));render()}));
