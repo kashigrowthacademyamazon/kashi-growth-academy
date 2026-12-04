@@ -289,7 +289,8 @@ main{max-width:none;margin:0;padding:0;overflow:hidden}
 .brand-name{display:flex;flex-direction:column;color:#f7f0dc;font-size:15px;font-weight:800;letter-spacing:1.3px;line-height:1.08}
 .brand-name b{color:#e8bd4d}.brand-name small{font-size:9px;letter-spacing:3.6px;color:#c9a64b;margin-top:4px}
 @media(max-width:560px){.brand-logo{width:40px;height:40px}.brand-lockup{gap:6px}.brand-name{font-size:12px}.brand-name small{font-size:8px}}
-.course-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:22px 0}.course-choice-grid button{min-height:140px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px;border:1px solid #72591f;border-radius:13px;background:linear-gradient(145deg,#242016,#111);color:#f5e6b2}.course-choice-grid button b{font-size:20px;color:#f5d477}.course-choice-grid button small{font-size:13px;line-height:1.5;color:#d5d0c2;font-weight:400}.course-choice-grid button span{font-size:12px;color:#e6bd4c}.course-choice-grid button.active{border-color:#f0c64b;box-shadow:0 10px 25px #0008}.course-empty-state{padding:22px;border:1px dashed #8a6c2c;border-radius:12px;color:#e5d6a9;text-align:center;background:#17140d}.lesson-presentation{margin:18px 0;padding:20px;border:1px solid #8a6c2c;border-radius:14px;background:linear-gradient(135deg,#171717,#211b0d)}.lesson-presentation .slide-kicker{font-size:11px;letter-spacing:2px;color:#d9b34d;font-weight:bold}.lesson-presentation h3{font-size:22px;margin:8px 0}.lesson-presentation p{color:#ddd;line-height:1.65}.slide-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.slide-flow span{padding:13px 8px;text-align:center;border:1px solid #715a26;border-radius:9px;background:#0e0e0e;color:#f5d477;font-size:13px}.lesson-resources{margin:16px 0;padding:15px;border-radius:12px;background:#101719;border:1px solid #31514b}.lesson-resources a{color:#f4d477;font-weight:bold}@media(max-width:520px){.slide-flow{grid-template-columns:1fr}.course-choice-grid{grid-template-columns:1fr}}</style>
+.course-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:22px 0}.course-choice-grid button{min-height:140px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px;border:1px solid #72591f;border-radius:13px;background:linear-gradient(145deg,#242016,#111);color:#f5e6b2}.course-choice-grid button b{font-size:20px;color:#f5d477}.course-choice-grid button small{font-size:13px;line-height:1.5;color:#d5d0c2;font-weight:400}.course-choice-grid button span{font-size:12px;color:#e6bd4c}.course-choice-grid button.active{border-color:#f0c64b;box-shadow:0 10px 25px #0008}.course-empty-state{padding:22px;border:1px dashed #8a6c2c;border-radius:12px;color:#e5d6a9;text-align:center;background:#17140d}.lesson-presentation{margin:18px 0;padding:20px;border:1px solid #8a6c2c;border-radius:14px;background:linear-gradient(135deg,#171717,#211b0d)}.lesson-presentation .slide-kicker{font-size:11px;letter-spacing:2px;color:#d9b34d;font-weight:bold}.lesson-presentation h3{font-size:22px;margin:8px 0}.lesson-presentation p{color:#ddd;line-height:1.65}.slide-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.slide-flow span{padding:13px 8px;text-align:center;border:1px solid #715a26;border-radius:9px;background:#0e0e0e;color:#f5d477;font-size:13px}.lesson-resources{margin:16px 0;padding:15px;border-radius:12px;background:#101719;border:1px solid #31514b}.lesson-resources a{color:#f4d477;font-weight:bold}@media(max-width:520px){.slide-flow{grid-template-columns:1fr}.course-choice-grid{grid-template-columns:1fr}}#adminMessages .admin-section{padding-top:12px}#adminInboxList button{border:1px solid #665326;border-radius:9px;padding:12px;color:#f5f2e8}#adminMessages h3{color:#f0d477}
+</style>
 </head>
 <body>
 
@@ -587,17 +588,22 @@ main{max-width:none;margin:0;padding:0;overflow:hidden}
 </section>
 
 <section id="adminMessages" class="card hidden">
- <h2>Student Messages Inbox</h2>
- <p class="small">Student select karein, uska message parhein aur reply bhejein.</p>
+ <h2>📬 Student Messages Centre <span id="adminUnreadCount" class="activity-pill activity-active">0 new</span></h2>
+ <p class="small">Tamam students ke messages ek hi inbox mein dekhein. Naya message aaye to browser alert milega.</p>
  <div class="message-compose">
-  <select id="messageStudentSelect" onchange="loadAdminMessages()"><option value="">Students load ho rahe hain...</option></select>
+  <h3>📢 Message All Students</h3>
+  <textarea id="broadcastMessageText" maxlength="2000" placeholder="Sab students ke liye announcement likhein..."></textarea>
+  <button onclick="sendBroadcastMessage()">Send to All Students</button>
+  <p id="broadcastStatus" class="small" aria-live="polite"></p>
+ </div>
+ <div class="admin-section"><h3>All Student Messages</h3><div id="adminInboxList" class="message-thread" style="max-height:420px" aria-live="polite">Inbox loading...</div></div>
+ <div class="message-compose"><h3>Reply to selected student</h3>
+  <select id="messageStudentSelect" onchange="loadAdminMessages()"><option value="">Student select karein</option></select>
  </div>
  <div id="adminThread" class="message-thread" aria-live="polite"></div>
- <div class="message-compose">
-  <textarea id="adminReplyText" maxlength="2000" placeholder="Student ko reply likhein..."></textarea>
-  <button onclick="sendAdminReply()">Send Reply</button>
- </div>
+ <div class="message-compose"><textarea id="adminReplyText" maxlength="2000" placeholder="Student ko reply likhein..."></textarea><button onclick="sendAdminReply()">Send Reply</button></div>
  <button class="secondary" onclick="loadMessageInbox()">Refresh Inbox</button>
+ <button class="secondary" onclick="enableAcademyNotifications()">Enable browser notifications</button>
 </section>
 
 <div class="market-banner" aria-label="Academy highlights">
@@ -1788,71 +1794,98 @@ function renderMessageThread(targetId,rows){
  });
  box.scrollTop=box.scrollHeight;
 }
+let academyMessageChannel=null,academyUnreadCount=0;
+function updateAdminUnreadBadge(){const b=document.getElementById("adminUnreadCount");if(b)b.textContent=academyUnreadCount+" new"}
+async function enableAcademyNotifications(){
+ if(!("Notification" in window)){notify("Is browser mein notifications support nahi hoti.");return}
+ const p=await Notification.requestPermission();notify(p==="granted"?"Browser notifications on ho gayi hain.":"Notification permission allow nahi hui.")
+}
+function showAcademyMessageAlert(title,body){
+ if("Notification" in window&&Notification.permission==="granted"){try{new Notification(title,{body:String(body).slice(0,120),tag:"kga-message"})}catch(e){}}
+}
 async function loadMessaging(){
  if(!currentUser)return;
- if(currentRole==="admin"){
-  document.getElementById("adminMessages").classList.remove("hidden");
-  await loadMessageInbox();
- }else{
-  document.getElementById("studentMessages").classList.remove("hidden");
-  await loadStudentMessages();
- }
+ if(currentRole==="admin"){document.getElementById("adminMessages").classList.remove("hidden");await loadMessageInbox();startAcademyMessageRealtime()}
+ else{document.getElementById("studentMessages").classList.remove("hidden");await loadStudentMessages();startStudentMessageRealtime()}
+}
+function startAcademyMessageRealtime(){
+ if(!db||academyMessageChannel)return;
+ academyMessageChannel=db.channel("kga-admin-message-feed").on("postgres_changes",{event:"INSERT",schema:"public",table:"teacher_messages"},async payload=>{
+  const row=payload.new||{};
+  if(row.sender_role==="student"&&row.user_id!==currentUser?.id){
+   academyUnreadCount++;updateAdminUnreadBadge();
+   const {data:p}=await db.from("profiles").select("full_name").eq("id",row.user_id).maybeSingle();
+   showAcademyMessageAlert("New message — "+(p?.full_name||"Student"),row.message);
+   await loadMessageInbox();
+  }
+ }).subscribe();
+}
+function startStudentMessageRealtime(){
+ if(!db||!currentUser)return;
+ db.channel("kga-student-"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"teacher_messages",filter:"user_id=eq."+currentUser.id},payload=>{
+  if(payload.new?.sender_role==="admin"){showAcademyMessageAlert("New message from your teacher",payload.new.message);loadStudentMessages()}
+ }).subscribe();
 }
 async function loadStudentMessages(){
  if(!currentUser)return;
- const box=document.getElementById("studentThread");
- box.innerHTML="<p class='small'>Messages load ho rahe hain...</p>";
- const {data,error}=await db.from("teacher_messages").select("id,sender_role,message,created_at")
-  .eq("user_id",currentUser.id).order("created_at",{ascending:true});
- if(error){box.textContent="Messages load nahi huay. Database setup check karein: "+error.message;return}
- renderMessageThread("studentThread",data||[]);
+ const box=document.getElementById("studentThread");box.innerHTML="<p class='small'>Messages load ho rahe hain...</p>";
+ const {data,error}=await db.from("teacher_messages").select("id,sender_role,message,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:true});
+ if(error){box.textContent="Messages load nahi huay: "+error.message;return}renderMessageThread("studentThread",data||[]);
 }
 async function sendStudentMessage(){
- const input=document.getElementById("studentMessageText");
- const message=input.value.trim();
- if(!message){notify("Pehle apna message likhein.");return}
- const {error}=await db.from("teacher_messages").insert({
-  user_id:currentUser.id,sender_role:"student",message
- });
- if(error){notify("Message send nahi hua: "+error.message);return}
- input.value="";await loadStudentMessages();notify("Aapka message teacher ko bhej diya gaya.");
+ const input=document.getElementById("studentMessageText"),message=input.value.trim();if(!message){notify("Pehle apna message likhein.");return}
+ const {error}=await db.from("teacher_messages").insert({user_id:currentUser.id,sender_role:"student",message});
+ if(error){notify("Message send nahi hua: "+error.message);return}input.value="";await loadStudentMessages();notify("Aapka message teacher ko bhej diya gaya.");
 }
 async function loadMessageInbox(){
  if(!currentUser||currentRole!=="admin")return;
- const select=document.getElementById("messageStudentSelect");
- const previous=select.value;
- const {data:profiles,error}=await db.from("profiles").select("id,full_name").order("full_name");
- if(error){select.innerHTML="<option value=''>Students load nahi huay</option>";document.getElementById("adminThread").textContent=error.message;return}
+ const list=document.getElementById("adminInboxList"),select=document.getElementById("messageStudentSelect"),previous=select.value;
+ const {data:profiles,error:pe}=await db.from("profiles").select("id,full_name").order("full_name");
+ if(pe){list.textContent="Students load nahi huay: "+pe.message;return}
+ const students=(profiles||[]).filter(p=>p.id!==currentUser.id);
  select.innerHTML="<option value=''>Student select karein</option>";
- (profiles||[]).filter(p=>p.id!==currentUser.id).forEach(p=>{
-  const option=document.createElement("option");option.value=p.id;option.textContent=p.full_name||"Student";select.appendChild(option);
+ students.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.full_name||"Student";select.appendChild(o)});
+ if(previous&&students.some(p=>p.id===previous))select.value=previous;else if(students.length)select.selectedIndex=1;
+ const {data:messages,error}=await db.from("teacher_messages").select("id,user_id,sender_role,message,created_at").order("created_at",{ascending:false}).limit(300);
+ if(error){list.textContent="Inbox load nahi hua: "+error.message;return}
+ const names=Object.fromEntries(students.map(p=>[p.id,p.full_name||"Student"])),latest=new Map();
+ (messages||[]).forEach(m=>{if(!latest.has(m.user_id))latest.set(m.user_id,m)});
+ list.innerHTML="";
+ if(!latest.size)list.innerHTML="<p class='small'>Abhi koi student message nahi aaya.</p>";
+ latest.forEach((m,id)=>{
+  const btn=document.createElement("button");btn.type="button";btn.className="secondary";btn.style.cssText="display:block;width:100%;text-align:left;margin:7px 0;white-space:normal";
+  const name=document.createElement("strong");name.textContent=names[id]||"Student";
+  const msg=document.createElement("span");msg.style.cssText="display:block;margin-top:5px";msg.textContent=(m.sender_role==="student"?"Student: ":"You: ")+m.message;
+  const time=document.createElement("small");time.textContent=messageTime(m.created_at);time.style.display="block";btn.append(name,msg,time);
+  btn.onclick=async()=>{select.value=id;await loadAdminMessages()};list.appendChild(btn);
  });
- if(previous&&[...select.options].some(o=>o.value===previous))select.value=previous;
- else if(select.options.length>1)select.selectedIndex=1;
  await loadAdminMessages();
+}
+async function sendBroadcastMessage(){
+ if(!currentUser||currentRole!=="admin")return;
+ const input=document.getElementById("broadcastMessageText"),status=document.getElementById("broadcastStatus"),message=input.value.trim();
+ if(!message){notify("Pehle announcement likhein.");return}
+ const {data:profiles,error:pe}=await db.from("profiles").select("id").neq("id",currentUser.id);
+ if(pe){status.textContent="Students load nahi huay: "+pe.message;return}
+ if(!profiles?.length){status.textContent="Abhi koi student account nahi mila.";return}
+ const rows=profiles.map(p=>({user_id:p.id,sender_role:"admin",message}));
+ const {error}=await db.from("teacher_messages").insert(rows);
+ if(error){status.textContent="Message send nahi hua: "+error.message;return}
+ input.value="";status.textContent="Announcement "+rows.length+" students ko bhej diya gaya.";notify("Message tamam "+rows.length+" students ko send ho gaya.");await loadMessageInbox();
 }
 async function loadAdminMessages(){
  if(!currentUser||currentRole!=="admin")return;
- const userId=document.getElementById("messageStudentSelect").value;
- const box=document.getElementById("adminThread");
- if(!userId){box.innerHTML="<p class='small'>Messages dekhne ke liye student select karein.</p>";return}
+ const id=document.getElementById("messageStudentSelect").value,box=document.getElementById("adminThread");
+ if(!id){box.innerHTML="<p class='small'>Inbox se student select karein.</p>";return}
  box.innerHTML="<p class='small'>Messages load ho rahe hain...</p>";
- const {data,error}=await db.from("teacher_messages").select("id,sender_role,message,created_at")
-  .eq("user_id",userId).order("created_at",{ascending:true});
- if(error){box.textContent="Inbox load nahi hua: "+error.message;return}
- renderMessageThread("adminThread",data||[]);
+ const {data,error}=await db.from("teacher_messages").select("id,sender_role,message,created_at").eq("user_id",id).order("created_at",{ascending:true});
+ if(error){box.textContent="Inbox load nahi hua: "+error.message;return}renderMessageThread("adminThread",data||[]);
 }
 async function sendAdminReply(){
- const userId=document.getElementById("messageStudentSelect").value;
- const input=document.getElementById("adminReplyText");
- const message=input.value.trim();
- if(!userId){notify("Pehle student select karein.");return}
- if(!message){notify("Pehle reply likhein.");return}
- const {error}=await db.from("teacher_messages").insert({
-  user_id:userId,sender_role:"admin",message
- });
- if(error){notify("Reply send nahi hua: "+error.message);return}
- input.value="";await loadAdminMessages();notify("Reply student ko bhej diya gaya.");
+ const id=document.getElementById("messageStudentSelect").value,input=document.getElementById("adminReplyText"),message=input.value.trim();
+ if(!id){notify("Pehle student select karein.");return}if(!message){notify("Pehle reply likhein.");return}
+ const {error}=await db.from("teacher_messages").insert({user_id:id,sender_role:"admin",message});
+ if(error){notify("Reply send nahi hua: "+error.message);return}input.value="";await loadAdminMessages();notify("Reply student ko bhej diya gaya.");
 }
 
 if(db){
